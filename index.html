@@ -9,21 +9,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --orange:#f47a3a; --pink:#e5487f; --plum:#3b1f3f; --cream:#fff6f1;
-    --text:#2b1a2d; --muted:#6d5a6f; --card:#ffffff;
+    --orange:#d42a3c; --pink:#8e1426; --plum:#0f4d33; --cream:#fbf6ef; --gold:#f2c14e;
+    --text:#1d2b24; --muted:#5e6b64; --card:#ffffff;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Poppins',system-ui,sans-serif;background:var(--cream);color:var(--text);line-height:1.6}
   a{color:inherit}
   .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
 
-  header{background:#fff;border-bottom:1px solid #f1e1d8}
+  header{background:#fff;border-bottom:3px solid var(--gold)}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
   .brand{font-weight:800;font-size:1.25rem;letter-spacing:.5px}
   .brand span{color:var(--orange)}
   .nav-cta{background:var(--plum);color:#fff;text-decoration:none;padding:8px 18px;border-radius:999px;font-weight:600;font-size:.9rem}
 
-  .hero{background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;padding:64px 0 80px}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;padding:64px 0 80px}
+  .hero .wrap{position:relative;z-index:1}
+  .snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(3px 3px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 120px,#fff,transparent),radial-gradient(3px 3px at 160px 60px,#fff,transparent),radial-gradient(2px 2px at 230px 170px,#fff,transparent),radial-gradient(2px 2px at 300px 90px,#fff,transparent);background-size:320px 220px;opacity:.6;animation:fall 14s linear infinite}
+  @keyframes fall{from{background-position:0 0}to{background-position:40px 220px}}
+  @media (prefers-reduced-motion:reduce){.snow{animation:none}}
   .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
   .eyebrow{display:inline-block;background:rgba(255,255,255,.2);padding:4px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:16px}
   h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;font-weight:800;margin-bottom:16px}
@@ -32,8 +36,8 @@
   .btn:hover{transform:translateY(-2px)}
   .small{font-size:.8rem;opacity:.9;margin-top:12px}
 
-  .card-visual{aspect-ratio:1.586;border-radius:20px;background:linear-gradient(135deg,#2b1a2d,#5a2d5e);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 25px 60px rgba(0,0,0,.3);transform:rotate(-4deg)}
-  .card-visual .amt{font-size:3.5rem;font-weight:800;color:#ffb48a}
+  .card-visual{aspect-ratio:1.586;border-radius:20px;background:linear-gradient(135deg,#0b3a26,#14633f);border:2px solid var(--gold);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 25px 60px rgba(0,0,0,.3);transform:rotate(-4deg)}
+  .card-visual .amt{font-size:3.5rem;font-weight:800;color:var(--gold)}
   .card-visual .lbl{font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:.85rem}
 
   section{padding:64px 0}
@@ -58,10 +62,10 @@
 
   .cta-band{background:var(--plum);color:#fff;text-align:center}
   .cta-band h2{color:#fff}
-  .cta-band .sub{color:#e6d4e8}
+  .cta-band .sub{color:#d3e8dc}
 
-  footer{background:#1e1220;color:#c9b7cc;padding:36px 0;font-size:.85rem}
-  footer .disclaimer{border:1px solid #4a3350;border-radius:12px;padding:18px;margin-bottom:16px;color:#f0e4f2}
+  footer{background:#0a2419;color:#c3d8cc;padding:36px 0;font-size:.85rem}
+  footer .disclaimer{border:1px solid #2a5a44;border-radius:12px;padding:18px;margin-bottom:16px;color:#e6f1ea}
   footer strong{color:#fff}
 
   @media (max-width:820px){
@@ -92,17 +96,18 @@
 </header>
 
 <section class="hero">
+  <div class="snow" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <span class="eyebrow">Limited-time reward offer</span>
+      <span class="eyebrow">🎄 Christmas Gift Card Offer</span>
       <h1>Get a $500 Ulta Beauty Gift Card</h1>
-      <p>Treat yourself to makeup, skincare, haircare and fragrance. Enter your info and complete the partner's offer requirements to become eligible for a $500 Ulta Beauty gift card.</p>
+      <p>This Christmas, wrap up the perfect beauty haul. Stuff stockings with makeup, skincare, haircare and fragrance for everyone on your list, or treat yourself to some holiday glam. Enter your info and complete the partner's offer requirements to become eligible for a $500 Ulta Beauty gift card.</p>
       <a class="btn" href="https://giftclick.org/?offer_id=1180&aff_id=32911" rel="nofollow sponsored noopener" target="_blank">Claim Now &rarr;</a>
       <p class="small">Participation required. See offer terms on the partner site for full eligibility details.</p>
     </div>
     <div>
       <div class="card-visual" aria-label="Illustration of a $500 gift card">
-        <div class="lbl">Gift Card Reward</div>
+        <div class="lbl">🎁 Holiday Gift Card</div>
         <div class="amt">$500</div>
         <div class="lbl">Beauty &bull; Skincare &bull; Hair</div>
       </div>
@@ -122,8 +127,8 @@
       </div>
       <div class="step">
         <div class="num">2</div>
-        <h3>Complete the Deals</h3>
-        <p>Complete the required number of sponsored deals or offers listed on the partner site.</p>
+        <h3>Complete 4–5 Deals</h3>
+        <p>Complete 4–5 sponsored deals or offers listed on the partner site.</p>
       </div>
       <div class="step">
         <div class="num">3</div>
@@ -137,7 +142,7 @@
 <section class="ideas">
   <div class="wrap">
     <h2>What Could You Get With $500?</h2>
-    <p class="sub">A whole new beauty routine, on us</p>
+    <p class="sub">Stocking stuffers, gifts under the tree, or a little something for you</p>
     <div class="grid">
       <div class="tile"><div class="ico">💄</div><h4>Makeup</h4></div>
       <div class="tile"><div class="ico">🧴</div><h4>Skincare</h4></div>
@@ -170,8 +175,8 @@
 
 <section class="cta-band">
   <div class="wrap">
-    <h2>Ready to Refresh Your Routine?</h2>
-    <p class="sub">Start now and see if you qualify for the $500 reward.</p>
+    <h2>Make This Christmas Sparkle ✨</h2>
+    <p class="sub">Start now and see if you qualify for the $500 reward in time for the holidays.</p>
     <a class="btn" href="https://giftclick.org/?offer_id=1180&aff_id=32911" rel="nofollow sponsored noopener" target="_blank">Claim Now &rarr;</a>
   </div>
 </section>
