@@ -126,9 +126,42 @@
     .quote{padding:64px 0}
     summary{font-size:1.2rem}
   }
+  /* Desktop gate */
+  .gate{display:none}
+  html.desk body>*:not(.gate){display:none!important}
+  html.desk .gate{display:flex;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px;background:radial-gradient(ellipse at 50% 30%,#2a0a11 0%,var(--ink) 65%);color:var(--ivory)}
+  .gate .brand{font-family:var(--serif);font-size:2rem;letter-spacing:.38em;text-transform:uppercase;padding-left:.38em;margin-bottom:40px}
+  .gate .brand span{color:var(--gold)}
+  .gate h1{font-size:clamp(2.2rem,4vw,3.2rem);margin:16px 0 18px}
+  .gate p{font-weight:300;color:#d9d1c5;max-width:460px}
+  .gate .qr{width:208px;height:208px;background:#fff;padding:14px;margin:36px 0 14px;border:1px solid var(--gold)}
+  .gate .qr img,.gate .qr canvas{display:block}
+  .gate .url{font-size:.75rem;letter-spacing:.08em;color:var(--gold-lt);word-break:break-all}
+  .gate .gdisc{max-width:720px;margin-top:56px;font-size:.72rem;line-height:1.8;color:#8f877e;border-top:1px solid #2b2724;padding-top:20px}
+
 </style>
+<script>
+  // Mobile-only: phones and tablets see the site; desktop visitors get a "open on your phone" screen.
+  (function(){
+    var ua=navigator.userAgent||'';
+    var mobile=(navigator.userAgentData&&navigator.userAgentData.mobile)||
+      /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile|Silk|Kindle/i.test(ua)||
+      (/Macintosh/.test(ua)&&navigator.maxTouchPoints>1); // iPadOS reports as Mac
+    if(!mobile) document.documentElement.classList.add('desk');
+  })();
+</script>
 </head>
 <body>
+
+<div class="gate" role="main">
+  <div class="brand">Ult<span>Maxx</span></div>
+  <span class="kicker">Mobile Exclusive</span>
+  <h1>Open on your <em>phone</em></h1>
+  <p>This Christmas offer is available on mobile devices only. Scan the code below with your phone's camera to continue.</p>
+  <div class="qr" id="qr"></div>
+  <div class="url" id="gurl"></div>
+  <p class="gdisc">This website is not affiliated with, endorsed by, sponsored by, or in any way officially connected to Ulta Beauty, Inc. or any of its subsidiaries or affiliates. "Ulta Beauty" is a registered trademark of its respective owner and is used here for identification purposes only.</p>
+</div>
 
 <div class="bar">The Christmas Edit &nbsp;·&nbsp; Holiday 2026</div>
 <header>
@@ -254,5 +287,15 @@
 </footer>
 
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+<script>
+  if(document.documentElement.classList.contains('desk')){
+    var u=location.href.split('#')[0];
+    document.getElementById('gurl').textContent=u.replace(/^https?:\/\//,'');
+    var sc=document.createElement('script');
+    sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    sc.onload=function(){new QRCode(document.getElementById('qr'),{text:u,width:180,height:180,colorDark:'#0c0b0b',colorLight:'#ffffff'});};
+    document.body.appendChild(sc);
+  }
+</script>
 </body>
 </html>
