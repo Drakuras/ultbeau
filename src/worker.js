@@ -18,10 +18,18 @@ export default {
     // from a Mac. Let Mac Safari through; the page's own script checks for a touchscreen.
     const maybeIpad = /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Firefox|Edg\//.test(ua);
 
+    // Logged to Workers Logs (Observability tab) so you can count them:
+    //   gate_view = desktop visitor shown the "open on your phone" page
+    //   qr_open   = visitor arrived from that QR code (?ref=qr)
+    const fromQr = url.searchParams.get("ref") === "qr";
+    const device = isMobile ? "mobile" : maybeIpad ? "mac-safari-or-ipad" : "desktop";
+
     let res;
     if (isMobile || maybeIpad) {
+      if (fromQr) console.log(JSON.stringify({ event: "qr_open", device }));
       res = await env.ASSETS.fetch(request);
     } else {
+      console.log(JSON.stringify({ event: "gate_view", device, qr_reopen_on_desktop: fromQr }));
       // "/gate" (not "/gate.html"): asset serving redirects .html URLs to the clean path.
       const gate = await env.ASSETS.fetch(new Request(new URL("/gate", url.origin), request));
       res = new Response(gate.body, { status: 200, headers: gate.headers });

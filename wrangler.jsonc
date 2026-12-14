@@ -3,6 +3,8 @@
   "name": "ultbeau",
   "main": "src/worker.js",
   "compatibility_date": "2025-09-01",
+  // Keeps console.log output (gate_view / qr_open events) in Workers Logs.
+  "observability": { "enabled": true },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

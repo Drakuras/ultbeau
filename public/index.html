@@ -135,7 +135,7 @@
   .gate h1{font-size:clamp(2.2rem,4vw,3.2rem);margin:16px 0 18px}
   .gate p{font-weight:300;color:#d9d1c5;max-width:460px}
   .gate .qr{width:208px;height:208px;background:#fff;padding:14px;margin:36px 0 14px;border:1px solid var(--gold)}
-  .gate .qr img,.gate .qr canvas{display:block}
+  .gate .qr svg{display:block;width:180px;height:180px}
   .gate .url{font-size:.75rem;letter-spacing:.08em;color:var(--gold-lt);word-break:break-all}
   .gate .gdisc{max-width:720px;margin-top:56px;font-size:.72rem;line-height:1.8;color:#8f877e;border-top:1px solid #2b2724;padding-top:20px}
 
@@ -289,11 +289,13 @@
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
 <script>
   if(document.documentElement.classList.contains('desk')){
-    var u=location.href.split('#')[0];
-    document.getElementById('gurl').textContent=u.replace(/^https?:\/\//,'');
+    // QR points back to the site with ?ref=qr, so phone visits that came from the desktop QR can be counted.
+    var path=/^\/gate(\.html)?$/.test(location.pathname)?'/':location.pathname;
+    var u=location.origin+path+'?ref=qr';
+    document.getElementById('gurl').textContent=location.host+(path==='/'?'':path);
     var sc=document.createElement('script');
-    sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
-    sc.onload=function(){new QRCode(document.getElementById('qr'),{text:u,width:180,height:180,colorDark:'#0c0b0b',colorLight:'#ffffff'});};
+    sc.src='/qrcode.js';
+    sc.onload=function(){var q=qrcode(0,'M');q.addData(u);q.make();document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});};
     document.body.appendChild(sc);
   }
 </script>
